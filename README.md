@@ -1,4 +1,4 @@
-# Gemini 星灵娘 (`gemini-star`) — Coopanion 形象包
+# Gemini猫娘 (`gemini-star`) — Coopanion 形象包
 
 基于 Coopanion `manifest: 2 / api: 2` 规范与 `kit.createRig`（WebGL Live2D 分件网格变形器）打造的星辰兽耳娘桌宠形象包。
 
@@ -12,7 +12,7 @@
 ## 导入到 Coopanion
 1. 打开 Coopanion 设置窗口，进入 **「装扮」** 页面。
 2. 将本目录（`GeminiChan`）或打包好的 `gemini-star.zip` 直接拖到「装扮」页上，或点击形象一行末尾的 **「导入」** 选择导入。
-3. 勾选 **Gemini 星灵娘** 确认导入，并在形象行中选中即可启用。
+3. 勾选 **Gemini猫娘** 确认导入，并在形象行中选中即可启用。
 4. 若加载异常，可在「装扮」页形象行下方或「对话」页/运行日志中查看具体原因。
 
 ## 本地浏览器预览测试
