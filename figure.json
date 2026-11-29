@@ -1,0 +1,771 @@
+{
+  "manifest": 2,
+  "api": 2,
+  "id": "gemini-star",
+  "version": "1.0.0",
+  "name": {
+    "zh": "Gemini猫娘",
+    "zh-Hant": "Gemini貓娘",
+    "en": "Gemini Catgirl",
+    "ja": "Gemini猫娘"
+  },
+  "about": {
+    "zh": "一个圆润软萌的 Q 版星辰兽耳娘，1.85 头身团子比例，侧身三七面朝右站；蓝紫渐变到粉紫色的蓬松波浪长发，耳旁双丸子头，头顶一根翘起的呆毛，一对蓝紫粉白绒毛猫耳，一侧戴着彩虹渐变四芒星发饰，身后向左卷翘着一条蓬松的蓝粉渐变 S 形大尾巴；左眼玫红、右眼金黄的大号异色星眸配猫咪嘴；身穿深蓝星夜色挂脖立领露肩露腰短裙，胸口菱形四芒星镂空，配淡紫交叉束腰、背后紫色大蝴蝶结、宽大星空长袖与四芒星流苏飘带、金边星辰链条燕尾短裙与白色蕾丝内衬、大腿星芒腿环、白色堆堆袜与后跟蝴蝶结淡紫色玛丽珍厚底鞋；会施展星芒魔法、摇尾巴撒娇，也能露出四芒星闪耀眼。",
+    "en": "a chubby 1.85-head-tall starry cat-girl chibi standing three-quarters on facing right; fluffy wavy periwinkle-blue to lavender-pink gradient hair with twin side buns, a curved ahoge on top, fluffy periwinkle-and-pink cat ears, an iridescent four-pointed star hair clip, and a fluffy blue-pink S-curved tail sweeping to the left; big heterochromia eyes (magenta-pink near eye, golden-yellow far eye) with a cute cat mouth; wears a deep starry navy high halter top with chest diamond star cutout, lavender cross-sash with triangular bare midriff and big lavender back waist bow, wide starry bell sleeves with hanging star ribbons, gold-chained swallowtail starry skirt with violet lining and white lace petticoat, thigh star garter, white slouch socks, and pastel lavender platform Mary Janes with navy heel bows; can cast sparkling star magic, wag her tail affectionately, and shine with four-pointed starry eyes."
+  },
+  "author": "Ashechol",
+  "license": "MIT",
+  "credits": [
+    {
+      "role": "角色设定与参考图",
+      "name": "User Original Concept"
+    },
+    {
+      "role": "Live2D 分件、动效与形象包实现",
+      "name": "Ashechol (Coopanion API v2)"
+    }
+  ],
+  "entry": "figure.js",
+  "export": "createGeminiBody",
+  "model": "model.json",
+  "thumb": "thumbs/gemini.png",
+  "voice": {
+    "pitch": 1.12
+  },
+  "effects": {
+    "reach": 0.45
+  },
+  "bubble": {
+    "light": {
+      "fill": "#FBF9FF",
+      "text": "#2E2347",
+      "line": "#7C6BF5"
+    },
+    "dark": {
+      "fill": "#1E1A30",
+      "text": "#F3EEFF",
+      "line": "#9A8CFF"
+    }
+  },
+  "axes": [
+    {
+      "id": "scheme",
+      "name": {
+        "zh": "配色",
+        "zh-Hant": "配色",
+        "en": "Colours",
+        "ja": "カラー"
+      },
+      "options": [
+        {
+          "id": "starlight",
+          "name": {
+            "zh": "星夜紫蓝",
+            "zh-Hant": "星夜紫藍",
+            "en": "Starlight",
+            "ja": "スターライト"
+          },
+          "thumb": "thumbs/gemini.png",
+          "accent": "#7C6BF5"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "starlight",
+      "pick": {
+        "scheme": "starlight"
+      },
+      "name": {
+        "zh": "星夜紫蓝",
+        "zh-Hant": "星夜紫藍",
+        "en": "Starlight",
+        "ja": "スターライト"
+      },
+      "accent": "#7C6BF5"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "neutral",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "平静",
+          "正常"
+        ],
+        "en": [
+          "calm"
+        ]
+      },
+      "about": {
+        "zh": "放松的自然表情，玫红与金黄异色瞳配猫咪嘴",
+        "en": "relaxed natural face with heterochromia eyes and a cat mouth"
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "happy",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "开心",
+          "笑",
+          "高兴"
+        ],
+        "en": [
+          "smile"
+        ]
+      },
+      "about": {
+        "zh": "眉眼弯弯张嘴露出小猫牙笑，双耳竖起，尾巴轻摇",
+        "en": "smiling curved eyes and open cat smile, ears perked and tail wagging"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "wink",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "眨眼",
+          "抛媚眼"
+        ]
+      },
+      "about": {
+        "zh": "俏皮地闭起一只眼睛微笑",
+        "en": "playful wink with one eye curved in a smile"
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "love",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "喜欢",
+          "爱心",
+          "贴贴"
+        ],
+        "en": [
+          "hearts"
+        ]
+      },
+      "about": {
+        "zh": "双眼变成玫红与金黄异色爱心，脸颊通红冒出爱心，尾巴欢快摇晃",
+        "en": "heterochromia pink and gold heart eyes, rosy blush, floating hearts and wagging tail"
+      },
+      "seconds": 1.2
+    },
+    {
+      "id": "shy",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "害羞",
+          "脸红"
+        ],
+        "en": [
+          "blush"
+        ]
+      },
+      "about": {
+        "zh": "脸颊泛起明显红晕和斜线，眼神微垂躲闪，双耳害羞压低",
+        "en": "deep cheek blush, glancing down shyly with ears lowered"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "surprised",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "惊讶",
+          "吓一跳",
+          "吃惊"
+        ],
+        "en": [
+          "shock"
+        ]
+      },
+      "about": {
+        "zh": "异色瞳瞪圆，张开圆圆的小O嘴，呆毛直竖，头顶冒惊叹号",
+        "en": "wide eyes, round O mouth, ahoge standing upright, exclamation mark"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "angry",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "生气",
+          "哼"
+        ],
+        "en": [
+          "mad"
+        ]
+      },
+      "about": {
+        "zh": "眉头紧皱，猫耳飞机耳微微发抖，头顶冒生气十字",
+        "en": "furrowed brows, flattened trembling cat ears, anger vein mark"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "sad",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "难过",
+          "委屈",
+          "伤心"
+        ],
+        "en": [
+          "upset"
+        ]
+      },
+      "about": {
+        "zh": "眼眶高光微颤，双耳和尾巴无精打采地垂下，掉下小泪滴",
+        "en": "quivering eye highlights, drooping cat ears and tail, shedding tears"
+      },
+      "seconds": 1.1
+    },
+    {
+      "id": "sleepy",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "犯困",
+          "困了",
+          "打哈欠"
+        ],
+        "en": [
+          "yawn"
+        ]
+      },
+      "about": {
+        "zh": "半眯着异色瞳打哈欠，双耳和呆毛软软垂下",
+        "en": "half-lidded drowsy eyes yawning with drooping ears and ahoge"
+      },
+      "seconds": 1.2
+    },
+    {
+      "id": "thinking",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "思考",
+          "想想"
+        ],
+        "en": [
+          "ponder"
+        ]
+      },
+      "about": {
+        "zh": "歪着头斜向上看，一只眉毛微挑，冒出紫色思考泡泡",
+        "en": "tilting head looking up thoughtfully with floating thought bubbles"
+      },
+      "seconds": 1.1
+    },
+    {
+      "id": "smug",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "得意",
+          "骄傲",
+          "哼哼"
+        ],
+        "en": [
+          "proud"
+        ]
+      },
+      "about": {
+        "zh": "半眯眼睛露出自信小猫笑，双耳轻抖",
+        "en": "half-lidded confident cat grin with perky ears"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "pout",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "嘟嘴",
+          "鼓脸"
+        ]
+      },
+      "about": {
+        "zh": "鼓起脸颊偏头看向一旁，脸颊微红",
+        "en": "pouting mouth looking aside with a blush"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "worried",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "担心",
+          "紧张"
+        ],
+        "en": [
+          "nervous"
+        ]
+      },
+      "about": {
+        "zh": "八字眉，脸颊挂着小汗滴，双耳不安地微压",
+        "en": "worried brows, sweat drop, ears slightly pressed down"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "determined",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "认真",
+          "干劲",
+          "加油"
+        ],
+        "en": [
+          "focused"
+        ]
+      },
+      "about": {
+        "zh": "眼神坚定专注，双耳立直，充满干劲",
+        "en": "focused determined gaze with ears perked high"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "flustered",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "慌张",
+          "手足无措"
+        ],
+        "en": [
+          "panicked"
+        ]
+      },
+      "about": {
+        "zh": "紧闭 >< 眼、波浪嘴、满脸通红加汗滴",
+        "en": "squeezed > < eyes, wavy mouth, heavy blush and sweat drop"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "scared",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "害怕",
+          "吓坏"
+        ],
+        "en": [
+          "afraid"
+        ]
+      },
+      "about": {
+        "zh": "瞪圆双眼微微发抖，猫耳紧贴垂下，挂着汗滴",
+        "en": "wide eyes trembling, cat ears flattened down with sweat drop"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "excited",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "期待",
+          "兴奋",
+          "超开心"
+        ],
+        "en": [
+          "eager"
+        ]
+      },
+      "about": {
+        "zh": "异色瞳闪耀白色星光，开心张嘴，尾巴欢快摆动",
+        "en": "sparkling stars in both eyes, big smile, tail wagging happily"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "cry",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "大哭",
+          "呜呜"
+        ],
+        "en": [
+          "sobbing"
+        ]
+      },
+      "about": {
+        "zh": "紧闭双眼挂着两道泪河大哭，双耳和尾巴无力垂下",
+        "en": "eyes shut with streaming tears, ears and tail drooping low"
+      },
+      "seconds": 1.2
+    },
+    {
+      "id": "confused",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "疑惑",
+          "问号",
+          "纳闷"
+        ],
+        "en": [
+          "puzzled"
+        ]
+      },
+      "about": {
+        "zh": "歪头眨巴大小眼，呆毛歪斜，头顶冒出问号",
+        "en": "tilted head, asymmetric eyes, tilted ahoge and floating question mark"
+      },
+      "seconds": 1.0
+    },
+    {
+      "id": "starry",
+      "kind": "expression",
+      "names": {
+        "zh": [
+          "星眸",
+          "闪耀",
+          "星星眼"
+        ],
+        "en": [
+          "starry-eyes"
+        ]
+      },
+      "about": {
+        "zh": "Gemini 专属星眸：双眼化作耀眼的四芒星异色瞳，头顶发饰闪亮，四周飘起淡紫与金色星光",
+        "en": "signature Gemini starry eyes: both irises shine as bright four-pointed stars with twinkling sparkles floating around"
+      },
+      "seconds": 1.3
+    },
+    {
+      "id": "stand",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "站起来",
+          "站起",
+          "站"
+        ],
+        "en": [
+          "stand-up"
+        ]
+      },
+      "about": {
+        "zh": "从坐下或睡着的状态站起来",
+        "en": "stands up from sitting or sleeping"
+      },
+      "seconds": 1.2
+    },
+    {
+      "id": "jump",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "跳",
+          "跳起来"
+        ]
+      },
+      "about": {
+        "zh": "原地轻盈起跳，长发、宽袖与尾巴随腾空飘起",
+        "en": "jumps cleanly on the spot with hair, sleeves and tail billowing"
+      },
+      "seconds": 1.2
+    },
+    {
+      "id": "hop",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "小跳",
+          "蹦"
+        ]
+      },
+      "about": {
+        "zh": "原地开心小蹦一下",
+        "en": "a cheerful little hop on the spot"
+      },
+      "seconds": 0.9
+    },
+    {
+      "id": "look",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "张望",
+          "看看"
+        ],
+        "en": [
+          "look-around"
+        ]
+      },
+      "about": {
+        "zh": "好奇地左右转身张望",
+        "en": "looks around left and right curiously"
+      },
+      "seconds": 2.7
+    },
+    {
+      "id": "turn",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "转身"
+        ]
+      },
+      "about": {
+        "zh": "轻盈地转向另一边",
+        "en": "turns to face the opposite direction"
+      },
+      "seconds": 0.4
+    },
+    {
+      "id": "nod",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "点头"
+        ]
+      },
+      "about": {
+        "zh": "乖巧地点头两下，呆毛和猫耳跟着轻晃",
+        "en": "nods head twice with ahoge and cat ears bobbing"
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "shake",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "摇头"
+        ]
+      },
+      "about": {
+        "zh": "左右摇头，长发与发饰随之轻摆",
+        "en": "shakes head side to side with flowing hair swaying"
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "spin",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "转圈"
+        ]
+      },
+      "about": {
+        "zh": "原地转一圈，裙摆与长发飞扬",
+        "en": "spins around once with skirt and hair swirling"
+      },
+      "seconds": 0.8
+    },
+    {
+      "id": "sit",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "坐下",
+          "坐"
+        ]
+      },
+      "about": {
+        "zh": "乖巧坐下，双腿向前斜伸，露出淡紫玛丽珍鞋",
+        "en": "sits down neatly with both legs extended forward"
+      },
+      "seconds": 0.8,
+      "lasting": true
+    },
+    {
+      "id": "sleep",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "睡觉",
+          "睡"
+        ]
+      },
+      "about": {
+        "zh": "坐着闭眼安稳打盹，猫耳垂下，头顶冒出紫色 Z 字",
+        "en": "dozes sitting down with closed eyes, lowered ears and floating Zs"
+      },
+      "seconds": 0.8,
+      "lasting": true
+    },
+    {
+      "id": "dizzy",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "晕",
+          "转晕"
+        ]
+      },
+      "about": {
+        "zh": "眼冒螺旋蚊香圈，头顶转着金色小星星摇晃几秒",
+        "en": "spiral dizzy eyes wobbling with orbiting gold stars"
+      },
+      "seconds": 3.2
+    },
+    {
+      "id": "walk",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "走走",
+          "散步"
+        ]
+      },
+      "about": {
+        "zh": "迈着轻快步伐在屏幕上散步一段",
+        "en": "walks happily along the screen"
+      },
+      "seconds": 12
+    },
+    {
+      "id": "run",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "跑",
+          "跑起来"
+        ]
+      },
+      "about": {
+        "zh": "向前倾身双袖后掠，飞快跑到屏幕另一头",
+        "en": "dashes across the screen leaning forward with sleeves swept back"
+      },
+      "seconds": 12
+    },
+    {
+      "id": "wave",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "招手",
+          "打招呼"
+        ]
+      },
+      "about": {
+        "zh": "高举近侧宽袖手臂欢快招手，笑眼弯弯",
+        "en": "raises her near sleeve arm and waves cheerfully with a smile"
+      },
+      "seconds": 1.7
+    },
+    {
+      "id": "bow",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "鞠躬"
+        ]
+      },
+      "about": {
+        "zh": "闭眼上身前倾礼貌鞠一躬",
+        "en": "closes eyes and bows politely from the waist"
+      },
+      "seconds": 1.7
+    },
+    {
+      "id": "shiver",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "发抖",
+          "哆嗦"
+        ]
+      },
+      "about": {
+        "zh": "抱紧双臂微微发抖，猫耳压低",
+        "en": "huddles arms in and shivers with cat ears lowered"
+      },
+      "seconds": 1.9
+    },
+    {
+      "id": "flap",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "扑腾",
+          "激动"
+        ]
+      },
+      "about": {
+        "zh": "激动地蹦起来，双猫耳、尾巴、呆毛与双袖一起欢快扑腾",
+        "en": "bounces excitedly flapping cat ears, tail, ahoge and sleeves"
+      },
+      "seconds": 1.5
+    },
+    {
+      "id": "dance",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "跳舞",
+          "摇摆"
+        ]
+      },
+      "about": {
+        "zh": "踩着轻快节拍左右摇摆，身旁飘起音符与星光",
+        "en": "sways rhythmically on the spot with floating musical notes"
+      },
+      "seconds": 3.4
+    },
+    {
+      "id": "starcast",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "施法",
+          "星芒",
+          "放星星"
+        ],
+        "en": [
+          "cast-star"
+        ]
+      },
+      "about": {
+        "zh": "Gemini 专属动作：高举双袖施展星芒魔法，双眼闪耀四芒星光，发饰熠熠生辉，周身绽放旋转星环与飘散四芒星",
+        "en": "signature Gemini motion: raises both wide sleeves to cast starry magic with glowing starry eyes, pulsing star clip and orbiting four-pointed stars"
+      },
+      "seconds": 2.3
+    },
+    {
+      "id": "wag",
+      "kind": "motion",
+      "names": {
+        "zh": [
+          "摇尾巴",
+          "撒娇",
+          "蹭蹭"
+        ],
+        "en": [
+          "nuzzle"
+        ]
+      },
+      "about": {
+        "zh": "Gemini 专属动作：开心地轻歪脑袋，蓬松蓝粉大尾巴高频大幅左右摇摆，猫耳与呆毛一起扑闪蹭蹭并飘出星尘小爱心",
+        "en": "signature Gemini motion: tilts head affectionately while wagging her fluffy tail rapidly with fluttering ears and floating sparkles"
+      },
+      "seconds": 2.1
+    }
+  ],
+  "sounds": {},
+  "can": {
+    "walk": true
+  }
+}
