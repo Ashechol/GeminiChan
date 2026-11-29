@@ -18,7 +18,7 @@ jobs:
       - name: Build gemini-chan.zip
         run: |
           zip -r -9 gemini-chan.zip . \
-            -x '.git/*' '.github/*' '.gitignore' '*.tmp.png' '.DS_Store' 'Thumbs.db' 'gemini-chan.zip'
+            -x '.git/*' '.github/*' 'docs/*' '.gitignore' '*.tmp.png' '.DS_Store' 'Thumbs.db' 'gemini-chan.zip'
           unzip -l gemini-chan.zip
 
       - name: Prepare release notes
