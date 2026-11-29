@@ -1,0 +1,54 @@
+name: Release Coopanion Figure Pack
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build gemini-chan.zip
+        run: |
+          zip -r -9 gemini-chan.zip . \
+            -x '.git/*' '.github/*' '.gitignore' '*.tmp.png' '.DS_Store' 'Thumbs.db' 'gemini-chan.zip'
+          unzip -l gemini-chan.zip
+
+      - name: Prepare release notes
+        run: |
+          sed 's/^          //' <<'EOF' > /tmp/release_notes.md
+          ## Gemini猫娘 (`gemini-star`) — Coopanion 形象包
+
+          基于 Coopanion `manifest: 2 / api: 2` 规范与 `kit.createRig`（WebGL Live2D 分件网格变形器）打造的星辰猫娘桌宠形象包。
+
+          ### 形象亮点
+          - **16 层独立 Live2D 部件 + 动态五官层**：波浪渐变长后发、蓬松蓝粉尾巴、左右独立双腿、裙影（`multiply` 混合）、挂脖星夜上衣、站姿短裙、坐姿展开下半身、左右长袖流苏手臂、左右独立毛绒猫耳、光滑脸颊、前刘海与双丸子头、四芒星发饰、头顶呆毛。
+          - **物理弹簧与微表情**：14 组独立物理弹簧、2.5D 头部视差、鼠标眼神追踪、异色瞳（左玫红 / 右金黄）三段式自然眨眼与高光颤动、说话口型同步。
+          - **40 项完整词表**：全部 19 种 Coopanion 标准表情 + 18 种标准动作 + 3 项专属词（`starry` 星眸、`starcast` 星芒施法、`wag` 摇尾巴撒娇）。
+
+          ### 导入方式
+          1. 在下方 Assets 中下载 **`gemini-chan.zip`**。
+          2. 打开 Coopanion 设置窗口 → **「装扮」** 页面。
+          3. 直接将 `gemini-chan.zip` 拖进页面（或点击「导入」选择该 zip），勾选 **Gemini猫娘** 确认即可启用。
+          EOF
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" gemini-chan.zip --clobber
+            gh release edit "$TAG" --title "Gemini猫娘 ${TAG}" --notes-file /tmp/release_notes.md
+          else
+            gh release create "$TAG" gemini-chan.zip \
+              --title "Gemini猫娘 ${TAG}" \
+              --notes-file /tmp/release_notes.md
+          fi
